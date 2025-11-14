@@ -1,0 +1,20 @@
+import 'package:favorite_places/models/place.dart';
+import 'package:flutter_riverpod/legacy.dart';
+
+class UserPlacesNotifier extends StateNotifier<List<Place>> {
+  UserPlacesNotifier() : super(const []);
+
+  void addPlace(Place place) {
+    Place newPlace = Place(
+      title: place.title,
+      image: place.image,
+      location: place.location,
+    );
+    state = [newPlace, ...state];
+  }
+}
+
+final userPlacesProvider =
+    StateNotifierProvider<UserPlacesNotifier, List<Place>>(
+      (ref) => UserPlacesNotifier(),
+    );
